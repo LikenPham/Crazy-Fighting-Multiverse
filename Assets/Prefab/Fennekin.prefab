@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 1085572584365871368}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.1, y: 0.93, z: 0}
+  m_LocalPosition: {x: 0.321, y: -0.079, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -44,7 +44,7 @@ GameObject:
   - component: {fileID: 584415524732620694}
   - component: {fileID: 2610694266257698349}
   m_Layer: 0
-  m_Name: Cellbuzer_16
+  m_Name: Fennekin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -114,7 +114,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 8784001382902865444, guid: 4c3ada36f7f0d634185e259f92de2fc2, type: 3}
+  m_Sprite: {fileID: 1417712978689859438, guid: 4c3ada36f7f0d634185e259f92de2fc2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -134,7 +134,7 @@ Animator:
   m_GameObject: {fileID: 3536650481837470224}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 9f1a886c7ab0add41a08ef4ad94fb1c0, type: 2}
+  m_Controller: {fileID: 9100000, guid: 2cbba17a8de5f5f499f59268b7a26888, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -185,7 +185,7 @@ Transform:
   m_GameObject: {fileID: 4263445716555267845}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.56, y: 0.1, z: 0}
+  m_LocalPosition: {x: -0.593, y: 0.097, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -213,7 +213,7 @@ GameObject:
   - component: {fileID: 8952130143745050702}
   - component: {fileID: 2789021062055859294}
   m_Layer: 0
-  m_Name: Cellbuzer 1
+  m_Name: Fennekin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -271,8 +271,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.25555086, y: 0.7334801}
-  m_Size: {x: 0.42010403, y: 1.3796041}
+  m_Offset: {x: -0.5804975, y: 0.5949304}
+  m_Size: {x: 1.0037227, y: 1.0037227}
   m_Direction: 0
 --- !u!50 &1066766373879482999
 Rigidbody2D:
@@ -320,7 +320,7 @@ MonoBehaviour:
   jumpGravityMultiplier: 7
   maxFallSpeed: 20
   groundCheck: {fileID: 4655100260228100768}
-  groundCheckRadius: 0.36
+  groundCheckRadius: 0.2
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -345,7 +345,7 @@ MonoBehaviour:
   healthModule: {fileID: 1820935360686622457}
   flashModule: {fileID: 2789021062055859294}
   hitbox: {fileID: 2705099564662698150}
-  animData: {fileID: 11400000, guid: 2c175397e0af80047ac3d17df294bd36, type: 2}
+  animData: {fileID: 11400000, guid: 7729fb3de5b6d2d419346748bde38c78, type: 2}
   attackData: {fileID: 11400000, guid: cb962240c51f986468d77a96e2de5a21, type: 2}
   launcher: {fileID: 8837812120638586287}
   energyModule: {fileID: 8952130143745050702}

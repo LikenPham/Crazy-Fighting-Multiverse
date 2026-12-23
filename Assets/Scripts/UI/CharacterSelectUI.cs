@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -16,19 +17,23 @@ public class CharacterSelectUI : MonoBehaviour
 
     [Header("UI khác")]
     [SerializeField] private TMP_Text turnText;
-    [SerializeField] private Button startButton;
     [SerializeField] private Button resetButton;
     [SerializeField] private string gameSceneName = "Game";
+
+    [Header("Đếm ngược")]
+    [SerializeField] private TMP_Text countdownText;
+    [SerializeField] private int countdownSeconds = 3;
 
     [SerializeField] private TMP_Text p1Name;
     [SerializeField] private TMP_Text p2Name;
 
     private readonly List<CharacterSlotUI> slots = new();
     private int picker = 1; // đang đến lượt ai (1 hoặc 2), 0 = đã chọn xong
+    private Coroutine startRoutine;
 
     private void Start()
     {
-        turnText.text = "Chọn nhân vật";
+        turnText.text = "P1 chọn nhân vật";
         for (int i = 0; i < database.Count; i++)
         {
             CharacterSlotUI slot = Instantiate(slotPrefab, grid);
@@ -36,13 +41,20 @@ public class CharacterSelectUI : MonoBehaviour
             slots.Add(slot);
         }
 
-        startButton.onClick.AddListener(StartMatch);
         resetButton.onClick.AddListener(ResetSelection);
         ResetSelection();
     }
 
     private void ResetSelection()
     {
+        if (startRoutine != null)
+        {
+            StopCoroutine(startRoutine);
+            startRoutine = null;
+        }
+
+        countdownText.gameObject.SetActive(false);
+
         MatchSelection.Reset();
         picker = 1;
 
@@ -82,6 +94,9 @@ public class CharacterSelectUI : MonoBehaviour
 
         picker = picker == 1 ? 2 : 0;      // P1 xong -> P2 -> xong
         RefreshUI();
+
+        if (MatchSelection.Ready)
+            startRoutine = StartCoroutine(StartCountdown());
     }
 
     private void RefreshArt(int playerNumber)
@@ -119,12 +134,21 @@ public class CharacterSelectUI : MonoBehaviour
             2 => "P2 chọn nhân vật",
             _ => "Sẵn sàng!"
         };
-        startButton.interactable = MatchSelection.Ready;
     }
 
-    private void StartMatch()
+    private IEnumerator StartCountdown()
     {
-        if (!MatchSelection.Ready) return;
+        countdownText.gameObject.SetActive(true);
+
+        for (int t = countdownSeconds; t > 0; t--)
+        {
+            countdownText.text = t.ToString();
+            yield return new WaitForSeconds(1f);
+        }
+
+        countdownText.text = "FIGHT!";
+        yield return new WaitForSeconds(0.5f);
+
         SceneManager.LoadScene(gameSceneName);
     }
 }
