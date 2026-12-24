@@ -17,3 +17,17 @@ MonoBehaviour:
     animName: Fennekin_Idle
   - animKey: 2
     animName: Fennekin_Move
+  - animKey: 3
+    animName: Fennekin_Jump
+  - animKey: 4
+    animName: Fennekin_Air
+  - animKey: 5
+    animName: Fennekin_Land
+  - animKey: 13
+    animName: Fennekin_Hurt
+  - animKey: 14
+    animName: Fennekin_Dead
+  - animKey: 7
+    animName: Fennekin_Block
+  - animKey: 6
+    animName: Fennekin_Move
