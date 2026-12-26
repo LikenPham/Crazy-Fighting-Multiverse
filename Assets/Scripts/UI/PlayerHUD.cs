@@ -11,7 +11,6 @@ public class PlayerHUD : MonoBehaviour
 
     private void Start()
     {
-        spawnPoint.OnSpawned += Bind;
         if (spawnPoint != null && spawnPoint.Player != null)
             Bind(spawnPoint.Player);   // phòng trường hợp đã spawn trước
     }

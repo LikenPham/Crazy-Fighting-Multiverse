@@ -30,7 +30,7 @@ MonoBehaviour:
   - attackName: SpecialAttack
     animationKey: 9
     type: 0
-    damage: 10
+    damage: 15
     hitboxOffset: {x: 0.26, y: 0.5}
     hitboxSize: {x: 1.7, y: 1.21}
     showGizmo: 0
@@ -53,7 +53,7 @@ MonoBehaviour:
     projectileSpeed: 12
     projectileLifetime: 2
     energyCost: 10
-    cooldown: 0
+    cooldown: 2
     context: 0
   - attackName: RangedAirAttack
     animationKey: 12
@@ -67,21 +67,7 @@ MonoBehaviour:
     projectileSpeed: 12
     projectileLifetime: 2
     energyCost: 10
-    cooldown: 0
-    context: 1
-  - attackName: RangedAirAttack
-    animationKey: 12
-    type: 1
-    damage: 5
-    hitboxOffset: {x: 0.62, y: 0.98}
-    hitboxSize: {x: 2.46, y: 1.93}
-    showGizmo: 0
-    projectilePrefab: {fileID: 4079072722388096526, guid: 05a5a4c9315f218418c659efc3d8d849, type: 3}
-    projectileSpawnOffset: {x: 1, y: 0}
-    projectileSpeed: 12
-    projectileLifetime: 2
-    energyCost: 0
-    cooldown: 0
+    cooldown: 2
     context: 1
   - attackName: NormalAirAttack
     animationKey: 11

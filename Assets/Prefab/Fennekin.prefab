@@ -409,7 +409,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthModule
   maxHealth: 100
   movementModule: {fileID: 975936395469241794}
-  blockDamage: 0.1
+  blockDamage: 0.2
 --- !u!114 &2705099564662698150
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -462,7 +462,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnergyModule
   maxEnergy: 100
-  regenPerSecond: 5
+  regenPerSecond: 3
 --- !u!114 &2789021062055859294
 MonoBehaviour:
   m_ObjectHideFlags: 0

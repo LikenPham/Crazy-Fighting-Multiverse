@@ -31,7 +31,9 @@ public class HealthModule : MonoBehaviour, IDamageable
 
     public void TakeDamage(int damage, Transform source)
     {
-        Debug.Log($"{name} TakeDamage {damage} (dead={isDead}, invincible={isInvinciblle}, hp={currentHealth})");
+        bool frontal = IsFrontal(source);
+        float dx = source != null ? source.position.x - transform.position.x : 0f;
+        Debug.Log($"{name} isBlocking={isBlocking} frontal={frontal} facingRight={movementModule.FacingRight} dx={dx:F2} source={(source != null ? source.name : "null")}");
 
         if (isDead || isInvinciblle) return;
 

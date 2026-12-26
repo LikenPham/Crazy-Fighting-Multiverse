@@ -50,7 +50,7 @@ public class Projectile : MonoBehaviour
         if (receiver == null) return;
 
         // truyền chính projectile làm source để việc xác định hướng đòn khi đỡ dựa vào vị trí đạn
-        receiver.TakeDamage(damage, transform);
+        receiver.TakeDamage(damage, owner);
         Release();
     }
 
