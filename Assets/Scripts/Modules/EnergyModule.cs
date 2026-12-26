@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,7 +10,11 @@ public class EnergyModule : MonoBehaviour
     private float energy;
     private readonly Dictionary<AnimKey, float> cooldownEnd = new();
 
+    public event Action<float, float> OnChanged;
+
     public float Energy => energy;
+    public float Current => energy;
+    public float Max => maxEnergy;
     public float Normalized => energy / maxEnergy;
 
     private void Awake()
@@ -19,7 +24,10 @@ public class EnergyModule : MonoBehaviour
 
     void Update()
     {
+        if (energy >= maxEnergy) return;
         energy = Mathf.Min(maxEnergy, energy + regenPerSecond * Time.deltaTime);
+
+        OnChanged?.Invoke(energy, maxEnergy);
     }
 
     public bool CanUse( AnimKey key, AttackData data)
@@ -32,7 +40,9 @@ public class EnergyModule : MonoBehaviour
 
     public void Consume(AnimKey key, AttackData data)
     {
-        energy -= data.energyCost;
+        energy = Mathf.Max(0f, energy - data.energyCost);
+        OnChanged?.Invoke(energy, maxEnergy);
+
         if (data.cooldown > 0f)
             cooldownEnd[key] = Time.time + data.cooldown;
     }

@@ -3,6 +3,8 @@ using System;
 
 public class PlayerSpawnPoint : MonoBehaviour
 {
+    public event System.Action<GameObject> OnSpawned;
+
     [SerializeField] private GameObject playerPrefab;
     [SerializeField] private CharacterDatabaseSO database;
     [SerializeField] private int playerNumber = 1;
@@ -50,7 +52,7 @@ public class PlayerSpawnPoint : MonoBehaviour
         Player.GetComponent<MovementModule>().SetFacing(faceRight);
         Player.GetComponent<MovementModule>().SetBlockLayers(enemyLayers);
 
-        PlayerSpawned?.Invoke(Player);
+        OnSpawned?.Invoke(Player);
         return Player;
     }
 

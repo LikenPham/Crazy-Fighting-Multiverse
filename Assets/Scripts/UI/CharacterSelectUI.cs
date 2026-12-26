@@ -41,7 +41,7 @@ public class CharacterSelectUI : MonoBehaviour
             slots.Add(slot);
         }
 
-        resetButton.onClick.AddListener(ResetSelection);
+        if (resetButton != null) resetButton.onClick.AddListener(ResetSelection);
         ResetSelection();
     }
 

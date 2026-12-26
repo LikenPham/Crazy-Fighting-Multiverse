@@ -4,9 +4,12 @@ using static Unity.Collections.AllocatorManager;
 
 public class HealthModule : MonoBehaviour, IDamageable
 {
+    public event System.Action<float, float> OnChanged;
+
     [SerializeField] private int maxHealth;
     [SerializeField] private MovementModule movementModule;
     [SerializeField, Range(0f, 1f)] private float blockDamage = 0.1f;
+
 
     private int currentHealth;
     private bool isDead;
@@ -16,6 +19,9 @@ public class HealthModule : MonoBehaviour, IDamageable
 
     public bool isBlocking { get; set;}
     public bool isInvinciblle {  get; set;}
+
+    public float Current => currentHealth;
+    public float Max => maxHealth;
 
     private void Awake()
     {
@@ -33,7 +39,9 @@ public class HealthModule : MonoBehaviour, IDamageable
         if (blocked)
             damage = Mathf.RoundToInt(damage * blockDamage);
 
-        currentHealth -= damage;
+        currentHealth = Mathf.Max(0, currentHealth - damage);
+
+        OnChanged?.Invoke(currentHealth, maxHealth);
 
         if (currentHealth <= 0)
         {
